@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightops Architecture</title>
+<meta name="description" content="Architecture of the Nightops Omega agent team: repository discovery and performance test planning (phase 1).">
+<style>
+  :root {
+    --bg: #f7f7f5;
+    --surface: #ffffff;
+    --surface-2: #f0efeb;
+    --text: #1d1d1b;
+    --muted: #5f5e58;
+    --border: #dddbd3;
+    --scout: #1f6feb;
+    --scout-bg: #e8f0fe;
+    --planner: #8a3ffc;
+    --planner-bg: #f1e9ff;
+    --infra: #0f7b5f;
+    --infra-bg: #e3f4ee;
+    --warn: #9a6700;
+    --warn-bg: #fff4d6;
+    --code-bg: #f0efeb;
+    --radius: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141413;
+      --surface: #1d1d1b;
+      --surface-2: #262624;
+      --text: #ecebe6;
+      --muted: #a3a29b;
+      --border: #3a3935;
+      --scout: #6ea8ff;
+      --scout-bg: #182540;
+      --planner: #b48cff;
+      --planner-bg: #2a1d42;
+      --infra: #4cc79e;
+      --infra-bg: #15302a;
+      --warn: #e3b341;
+      --warn-bg: #3a2e12;
+      --code-bg: #262624;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141413;
+    --surface: #1d1d1b;
+    --surface-2: #262624;
+    --text: #ecebe6;
+    --muted: #a3a29b;
+    --border: #3a3935;
+    --scout: #6ea8ff;
+    --scout-bg: #182540;
+    --planner: #b48cff;
+    --planner-bg: #2a1d42;
+    --infra: #4cc79e;
+    --infra-bg: #15302a;
+    --warn: #e3b341;
+    --warn-bg: #3a2e12;
+    --code-bg: #262624;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.9rem; margin: 0 0 6px; letter-spacing: -0.01em; }
+  h2 { font-size: 1.25rem; margin: 44px 0 12px; padding-top: 8px; border-top: 1px solid var(--border); }
+  h3 { font-size: 1rem; margin: 0 0 6px; }
+  p { margin: 0 0 12px; }
+  .lede { color: var(--muted); max-width: 760px; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86em; }
+  code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--code-bg); padding: 12px 14px; border-radius: var(--radius); overflow-x: auto; margin: 0 0 12px; line-height: 1.45; }
+  pre code { background: none; padding: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; }
+  .tag { font-size: 0.78rem; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; min-width: 0; }
+  .card.scout { border-top: 4px solid var(--scout); }
+  .card.planner { border-top: 4px solid var(--planner); }
+  .card.infra { border-top: 4px solid var(--infra); }
+  .card ul { margin: 6px 0 0; padding-left: 18px; }
+  .card li { margin: 3px 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.85rem; }
+
+  /* Pipeline */
+  .lane { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 10px; }
+  .lane-title { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; margin-bottom: 10px; }
+  .lane.scout .lane-title { color: var(--scout); }
+  .lane.planner .lane-title { color: var(--planner); }
+  .flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+  .step { flex: 1 1 140px; border-radius: 8px; padding: 9px 10px; border: 1px solid var(--border); background: var(--surface-2); min-width: 0; }
+  .step b { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; word-break: break-word; }
+  .step span { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+  .step.tool.s { background: var(--scout-bg); border-color: color-mix(in srgb, var(--scout) 35%, transparent); }
+  .step.tool.p { background: var(--planner-bg); border-color: color-mix(in srgb, var(--planner) 35%, transparent); }
+  .step.agent { border: 2px dashed var(--text); background: var(--surface); }
+  .arrow { align-self: center; color: var(--muted); font-size: 1.1rem; flex: 0 0 auto; }
+  .handoff { text-align: center; color: var(--muted); font-size: 0.85rem; margin: 2px 0 10px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; border: 1px solid var(--border); }
+
+  /* Stack diagram */
+  .stack { display: grid; gap: 8px; }
+  .layer { border-radius: 8px; padding: 10px 12px; border: 1px solid var(--border); background: var(--surface); }
+  .layer .row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .chip { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; padding: 3px 8px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); }
+  .layer.l-entry { border-left: 4px solid var(--text); }
+  .layer.l-team { border-left: 4px solid var(--planner); }
+  .layer.l-omega { border-left: 4px solid var(--scout); }
+  .layer.l-disk { border-left: 4px solid var(--infra); }
+
+  /* Timeline */
+  .timeline { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--border); }
+  .timeline li { position: relative; padding: 0 0 14px 18px; }
+  .timeline li::before { content: ""; position: absolute; left: -7px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--infra); }
+  .timeline li.kill::before { border-color: #d1242f; background: #d1242f; }
+  .timeline li.resume::before { border-color: var(--scout); background: var(--scout); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 0.8rem; }
+  .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+  .status { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; }
+  .ok { background: var(--infra-bg); color: var(--infra); }
+  .todo { background: var(--warn-bg); color: var(--warn); }
+  .note { background: var(--warn-bg); border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent); border-radius: var(--radius); padding: 10px 14px; font-size: 0.9rem; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 0.82rem; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Nightops architecture</h1>
+<p class="lede">An Omega agent team for automated backend performance testing, bottleneck diagnosis and evidence-based optimization. <strong>Phase 1 (this build)</strong> covers repository discovery and performance test planning only: no load is sent, nothing is monitored, no code is changed and nothing is deployed.</p>
+<div class="tags">
+  <span class="tag">@future-agi/omega-core 1.4.2</span>
+  <span class="tag">@future-agi/omega-sdk 1.4.2</span>
+  <span class="tag">@future-agi/omega-memory 1.4.2</span>
+  <span class="tag">Node.js ≥ 24 (TypeScript run natively)</span>
+  <span class="tag">Patterns: cookbook 39 + 41</span>
+</div>
+
+<h2>The team</h2>
+<div class="grid">
+  <div class="card scout">
+    <h3>Agent 1 · Repo Scout</h3>
+    <p class="small muted"><code>agents/repo-scout.agent.json</code></p>
+    <p>Inspects one backend repository through four read-only tool steps, then writes a discovery brief that cites concern ids and <code>file:line</code> evidence.</p>
+    <ul class="small">
+      <li>Endpoints, frameworks, languages</li>
+      <li>Datastores, caches, queues, HTTP clients, auth, observability</li>
+      <li>Likely bottlenecks: N+1, blocking I/O, unbounded queries, missing timeouts</li>
+    </ul>
+  </div>
+  <div class="card planner">
+    <h3>Agent 2 · Perf Planner</h3>
+    <p class="small muted"><code>agents/perf-planner.agent.json</code></p>
+    <p>Takes the scout's findings, drafts a structured performance test plan, and reviews it, stating any recommended change with old and new values.</p>
+    <ul class="small">
+      <li>Endpoint selection and traffic mix</li>
+      <li>Virtual users, stages and durations per scenario</li>
+      <li>Thresholds, hypotheses, preconditions</li>
+    </ul>
+  </div>
+  <div class="card infra">
+    <h3>Lead spec · <code>omega.agent.json</code></h3>
+    <p>The portable source of truth for the project (id <code>nightops</code>): the six tools, memory, supervised learning, the <code>no-secrets</code> guardrail, a network-less sandbox and a <code>human-reviewer</code> handoff for later phases.</p>
+  </div>
+</div>
+
+<h2>Workflow</h2>
+<p>One Omega workflow (<code>src/workflow.ts</code>) run by <code>AgentWorkflowRunner</code>. Each step is its own superstep, so a checkpoint is saved after every step.</p>
+
+<div class="lane scout">
+  <div class="lane-title">Repo Scout</div>
+  <div class="flow">
+    <div class="step"><b>input</b><span>repoPath, runDir, targets</span></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="step tool s"><b>scan_repository</b><span>files, languages, frameworks, manifests</span></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="step tool s"><b>map_endpoints</b><span>routes + router mount prefixes</span></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="step tool s"><b>analyze_dependencies</b><span>classified dependencies</span></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="step tool s"><b>detect_concerns</b><span>concerns + endpoint risk</span></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="step agent"><b>repo_scout</b><span>agent: discovery brief</span></div>
+  </div>
+</div>
+<div class="handoff">↓ findings and brief passed through workflow state ↓</div>
+<div class="lane planner">
+  <div class="lane-title">Perf Planner</div>
+  <div class="flow">
+    <div class="step tool p"><b>draft_test_plan</b><span>endpoints, scenarios, VUs, thresholds</span></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="step agent"><b>perf_planner</b><span>agent: plan review</span></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="step tool p"><b>write_artifacts</b><span>discovery.json, test-plan.json/.md</span></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="step"><b>final</b><span>list of written files</span></div>
+  </div>
+</div>
+<div class="legend">
+  <span><i style="background:var(--scout-bg)"></i>deterministic tool step</span>
+  <span><i style="background:var(--surface);border:2px dashed var(--text)"></i>agent step (model call, offered no tools)</span>
+</div>
+
+<p class="small muted" style="margin-top:12px">Both agents use <code>tools: []</code>, so the runtime's strict allowlist refuses any tool call they attempt: an agent can never re-run a step itself (cookbook 39). Agent steps retry up to 3 times with a 2 s backoff; tool steps are deterministic and do not retry.</p>
+
+<h2>Runtime stack</h2>
+<div class="stack">
+  <div class="layer l-entry">
+    <h3>Entry points</h3>
+    <div class="row"><span class="chip">npm start → src/cli.ts plan</span><span class="chip">npm run tick</span><span class="chip">npm run schedule:init</span><span class="chip">npm run status</span><span class="chip">runs/.lock</span></div>
+  </div>
+  <div class="layer l-team">
+    <h3>Team layer</h3>
+    <div class="row"><span class="chip">team.ts: start-or-resume</span><span class="chip">schedule.ts: nightly ticks</span><span class="chip">agents.ts: load specs</span><span class="chip">config.ts: .env</span><span class="chip">model.ts</span></div>
+  </div>
+  <div class="layer l-omega">
+    <h3>Omega runtime (@future-agi/omega-core)</h3>
+    <div class="row"><span class="chip">AgentWorkflowRunner</span><span class="chip">OmegaRuntime</span><span class="chip">ToolRegistry (6 tools)</span><span class="chip">ProviderRegistry: "nightops-model"</span><span class="chip">echoModel | ChatCompletionsCompatibleProvider</span><span class="chip">FileMemoryStore (@future-agi/omega-memory, encrypted)</span></div>
+  </div>
+  <div class="layer l-disk">
+    <h3>Disk</h3>
+    <div class="row"><span class="chip">runs/&lt;timestamp&gt;_&lt;repo&gt;/</span><span class="chip">runs/schedule.log</span><span class="chip">nightops.schedule.json</span><span class="chip">.omega/memory/nightops.memory.json (+ .key)</span></div>
+  </div>
+</div>
+<p class="small muted" style="margin-top:10px">Both agents name the same provider id, <code>nightops-model</code>. Without <code>OMEGA_MODEL</code> it is the keyless echo model; with it, any OpenAI-compatible endpoint. Because the id never changes, a run that crashed on one model can resume on another.</p>
+
+<h2>Progress on disk and resume</h2>
+<div class="grid">
+  <div class="card">
+    <h3>Per-run folder</h3>
+<pre><code>runs/20261217T071907Z_my-api/
+  run.json           status, attempts, run ids
+  steps.log          timestamped step lines
+  events.jsonl       structured events
+  checkpoint.json    latest checkpoint
+  checkpoints.jsonl  checkpoint history
+  discovery.json
+  test-plan.json
+  test-plan.md</code></pre>
+  </div>
+  <div class="card">
+    <h3>Write-through checkpoints</h3>
+    <ul class="small">
+      <li>The runner awaits the event handler, so each checkpoint is on disk before the next step starts.</li>
+      <li>Written to <code>checkpoint.json.tmp</code>, then renamed: a kill mid-write leaves the previous checkpoint whole.</li>
+      <li>If saving fails, the run fails there instead of continuing unsaved.</li>
+      <li>Token-level model stream events are left out of <code>steps.log</code>.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Restart behaviour</h3>
+    <ol class="timeline small">
+      <li>Steps 1–6 finish; a checkpoint is saved after each.</li>
+      <li class="kill">Process killed (SIGKILL) during <code>draft_test_plan</code>.</li>
+      <li class="resume"><code>npm start</code> again: finds the newest unfinished run for the repo and calls <code>runner.resume</code>.</li>
+      <li>Finished steps are restored, not re-run; only <code>draft_test_plan</code> runs again, then the rest.</li>
+    </ol>
+    <p class="small muted">Proven by <code>test/crash-resume.test.ts</code>. <code>--new</code> starts over.</p>
+  </div>
+</div>
+
+<h2>Nightly schedule (cookbook 41)</h2>
+<div class="grid">
+  <div class="card">
+    <h3>Schedule file</h3>
+<pre><code>{
+  "scheduleId": "nightops-nightly",
+  "repoPath": "/path/to/backend",
+  "cadence": "daily",
+  "lastRunAt": "2026-12-17T02:00:00.000Z"
+}</code></pre>
+    <pre><code>*/15 * * * * cd /path/to/nightops &amp;&amp; npm run tick</code></pre>
+  </div>
+  <div class="card">
+    <h3>Tick rules</h3>
+    <ul class="small">
+      <li>A night is named after its due time (<code>nightly-20261218T020000Z</code>), not when cron fired, so repeated firings resume the same night.</li>
+      <li><code>lastRunAt</code> advances only after the night's run succeeds.</li>
+      <li>A failed or killed night is resumed by the next tick; after 3 attempts the tick stops and exits 2.</li>
+      <li>Missed nights are caught up one per tick, oldest first.</li>
+      <li>Runs in-process: the CLI worker would run custom tools as stubs.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>What the plan contains</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Section</th><th>How it is built</th></tr></thead>
+  <tbody>
+    <tr><td>Endpoints</td><td>Ranked by risk (concerns + write path + parameterized/collection read + datastore); health, metrics and docs routes excluded; top <code>NIGHTOPS_MAX_ENDPOINTS</code> (8).</td></tr>
+    <tr><td>Traffic mix</td><td>Reads 70% / writes 30%, split by risk, summing to exactly 100%.</td></tr>
+    <tr><td>Scenarios</td><td>smoke (2 VUs, 1 m), load (target VUs, 13 m), stress (up to 3×, 14 m), spike (optional), soak (optional, only with datastore/cache/queue).</td></tr>
+    <tr><td>Thresholds</td><td>Error rate, checks, p95/p99 for read and write classes, plus per-endpoint p95 for high-severity concerns. Configurable in <code>.env</code>.</td></tr>
+    <tr><td>Hypotheses</td><td>One per concern, tied to the endpoint expected to degrade first.</td></tr>
+    <tr><td>Preconditions</td><td>Test environment, seed data, credentials, metrics, rate limits.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Discovery coverage</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Area</th><th>Supported</th></tr></thead>
+  <tbody>
+    <tr><td>Routes</td><td>Express / Fastify / Koa (with <code>app.use</code> mounts), NestJS, FastAPI, Flask, Django, Spring, Go (gin, echo, chi, fiber, net/http), Rails</td></tr>
+    <tr><td>Manifests</td><td>package.json, requirements.txt, pyproject.toml, Pipfile, go.mod, pom.xml, build.gradle(.kts), Gemfile</td></tr>
+    <tr><td>Concern rules</td><td>n-plus-one, blocking-io, blocking-sleep, unbounded-query, outbound-http-no-timeout, large-body-limit, regex-per-request, no-cache-layer</td></tr>
+    <tr><td>Safety</td><td>Read-only scan, max 5,000 files, 512 KB per file, no symlinks, no paths outside the repo; long literals and URL credentials masked in evidence</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Omega artifacts and quality gates</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Check</th><th>Command</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>Typecheck, ESLint + sonarjs, 46 tests with coverage, artifact sync, scaffold guard</td><td><code>npm run check</code></td><td><span class="status ok">passing</span></td></tr>
+    <tr><td>Coverage</td><td><code>npm run coverage</code></td><td><span class="status ok">99.8% lines · 92.9% branches</span></td></tr>
+    <tr><td>Agent specs (lead + 2 agents)</td><td><code>npm run validate</code></td><td><span class="status ok">valid</span></td></tr>
+    <tr><td>Workflow</td><td><code>npm run workflow:validate</code></td><td><span class="status ok">valid</span></td></tr>
+    <tr><td>Eval / simulation</td><td><code>npm run eval</code> · <code>npm run simulate</code></td><td><span class="status ok">passed</span></td></tr>
+    <tr><td>Framework bundle (3 agents, 12 files)</td><td><code>npm run framework</code></td><td><span class="status ok">passed</span></td></tr>
+    <tr><td>SonarQube server scan</td><td><code>npm run sonar</code></td><td><span class="status todo">to set up</span></td></tr>
+    <tr><td>Release packet</td><td><code>omega first-run status</code></td><td><span class="status todo">needs review</span></td></tr>
+  </tbody>
+</table>
+</div>
+<p class="small muted" style="margin-top:10px"><code>omega.workflow.json</code> and <code>omega.capabilities.json</code> are generated from the code by <code>npm run omega:sync</code>; <code>npm run check</code> fails if they are stale.</p>
+
+<h2>Source layout</h2>
+<pre><code>agents/                  repo-scout.agent.json, perf-planner.agent.json
+src/cli.ts               plan | tick | schedule-init | status
+src/workflow.ts          team workflow graph
+src/team.ts              runtime, memory, start-or-resume
+src/persistence.ts       run folders, atomic checkpoints, logs
+src/schedule.ts          nightly schedule
+src/lock.ts              one process per runs/ folder
+src/config.ts, model.ts, agents.ts
+src/tools/               scan, endpoints, dependencies, concerns, plan, artifacts
+test/                    node:test suites + two fixture backends
+scripts/sync-omega.ts    regenerates omega.workflow.json + omega.capabilities.json
+docs/architecture.html   this page</code></pre>
+
+<h2>Next phases (not built)</h2>
+<div class="note">Executing load tests, monitoring/APM integration, bottleneck diagnosis from live metrics, code optimizations and deployment are out of scope for phase 1. The <code>human-reviewer</code> handoff in <code>omega.agent.json</code> is the gate intended for those external actions.</div>
+
+<footer>Nightops · phase 1 architecture · generated December 2026</footer>
+</main>
+</body>
+</html>
