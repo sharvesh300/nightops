@@ -1,0 +1,16 @@
+.omega/*
+!.omega/first-run.json
+!.omega/first-run-evidence.json
+!.omega/framework/
+node_modules/
+dist/
+.env
+
+# Nightops run state: per-run logs, checkpoints and plans, and this machine's nightly schedule
+runs/
+nightops.schedule.json
+
+# Tests and quality tooling
+coverage/
+test/.tmp/
+.scannerwork/

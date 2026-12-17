@@ -1,0 +1,43 @@
+{
+  "name": "nightops",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/cli.ts plan",
+    "tick": "node src/cli.ts tick",
+    "schedule:init": "node src/cli.ts schedule-init",
+    "status": "node src/cli.ts status",
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.ts\"",
+    "coverage": "node --test --test-concurrency=1 --experimental-test-coverage --test-coverage-include=\"src/**\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "check": "npm run typecheck && npm run lint && npm run coverage && node scripts/sync-omega.ts --check && npm run check:scaffold",
+    "omega:sync": "node scripts/sync-omega.ts",
+    "validate": "omega validate --spec omega.agent.json --json && omega validate --spec agents/repo-scout.agent.json --json && omega validate --spec agents/perf-planner.agent.json --json",
+    "workflow:validate": "omega workflow validate omega.workflow.json --json",
+    "workflow": "omega workflow run omega.workflow.json --input '{\"repoPath\":\"test/fixtures/express-api\",\"runDir\":\"runs/cli\",\"targets\":{}}' --json",
+    "eval": "omega eval --spec omega.agent.json --suite omega.eval.json --json",
+    "simulate": "omega simulate --spec omega.agent.json --scenario omega.simulation.json --json",
+    "framework": "omega framework check .omega/framework/nightops/omega.framework.json --json",
+    "check:scaffold": "node scripts/check-scaffold.ts",
+    "sonar": "docker run --rm -e SONAR_HOST_URL -e SONAR_TOKEN -v \"$PWD:/usr/src\" sonarsource/sonar-scanner-cli",
+    "prepack": "npm run check:scaffold"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.4.2",
+    "@future-agi/omega-memory": "1.4.2",
+    "@future-agi/omega-sdk": "1.4.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@types/node": "24.19.5",
+    "eslint": "9.39.5",
+    "eslint-plugin-sonarjs": "4.2.3",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "8.76.0"
+  },
+  "description": "Nightops: an Omega agent team for backend performance discovery and test planning.",
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}
