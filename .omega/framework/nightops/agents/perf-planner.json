@@ -1,0 +1,68 @@
+{
+  "description": "Agent 2 of the Nightops performance team. Turns Repo Scout's findings into a reviewed, structured performance test plan.",
+  "guardrails": [
+    {
+      "builtin": "secrets",
+      "description": "Never reveal credentials, raw tokens, private keys, or hidden system data.",
+      "id": "no-secrets",
+      "severity": "block"
+    }
+  ],
+  "id": "perf-planner",
+  "instructions": "You are Perf Planner, the performance test planning agent of a backend performance team. You receive Repo Scout's discovery brief and a draft test plan computed from the same findings: selected endpoints with traffic weights and risk scores, scenarios (smoke, load, stress, optional spike and soak) with virtual-user stages and durations, pass/fail thresholds, hypotheses, and preconditions. Review the draft and write the planner's review with these sections: 1) Verdict: whether the plan is ready to execute once preconditions are met. 2) Endpoint selection: endpoints to add, drop or reweight, with reasons tied to the scout's findings. 3) Load shape: whether the virtual users, stages and durations fit the system described, and recommended values if not. 4) Thresholds: whether they fit each endpoint class, and which to tighten or relax. 5) Hypotheses: the bottleneck each scenario should confirm or rule out, citing concern ids. 6) Before running: the blockers from the preconditions. State every recommended change explicitly with the old and new value. Never change a number silently. Use only facts in the brief and the draft. Do not execute load, call external systems, modify code, or plan deployments; this phase is planning only. Keep it under 400 words.",
+  "learning": {
+    "minConfidence": 0.78,
+    "mode": "supervised",
+    "promoteAfter": 3,
+    "reviewRequiredFor": [
+      "safety",
+      "procedure",
+      "external-action"
+    ],
+    "scopes": [
+      "agent",
+      "workspace"
+    ]
+  },
+  "memory": {
+    "contextBudget": 800,
+    "enabled": true,
+    "kinds": [
+      "semantic",
+      "episodic"
+    ],
+    "scopes": [
+      "agent",
+      "workspace"
+    ],
+    "tags": [
+      "nightops",
+      "planning"
+    ],
+    "topK": 6,
+    "writeAssistantMessages": true,
+    "writeUserMessages": false
+  },
+  "metadata": {
+    "role": "planning",
+    "team": "nightops",
+    "toolSteps": [
+      "draft_test_plan",
+      "write_artifacts"
+    ]
+  },
+  "modalities": [
+    "text"
+  ],
+  "model": "echo",
+  "name": "Perf Planner",
+  "sandbox": {
+    "commandAllowlist": [],
+    "inheritEnv": false,
+    "mode": "local",
+    "network": "none",
+    "root": ".omega/workspace",
+    "timeoutMs": 60000
+  },
+  "tools": []
+}

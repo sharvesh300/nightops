@@ -1,0 +1,38 @@
+{
+  "candidates": [
+    {
+      "description": "Baseline candidate generated from a code-first Omega agent.",
+      "id": "repo-scout-baseline",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "agentId": "repo-scout",
+            "bundleId": "nightops-framework",
+            "role": "baseline"
+          }
+        }
+      },
+      "spec": "../agents/repo-scout.json"
+    }
+  ],
+  "constraints": {
+    "maxFailedScenarios": 0,
+    "maxFailedSuites": 0,
+    "minImprovement": 0,
+    "minScore": 1,
+    "requireAllPassed": true
+  },
+  "evalSuites": [
+    "../evals/nightops-framework-repo-scout-agent-eval.json"
+  ],
+  "id": "nightops-framework-repo-scout-agent-optimization",
+  "metadata": {
+    "omega": {
+      "framework": {
+        "agentId": "repo-scout",
+        "bundleId": "nightops-framework",
+        "optimizer": "agent"
+      }
+    }
+  }
+}

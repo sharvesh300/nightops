@@ -1,0 +1,66 @@
+{
+  "cases": [
+    {
+      "id": "team-smoke",
+      "input": "Plan performance tests for the backend repository",
+      "judges": [
+        {
+          "id": "expected-output",
+          "kind": "output.contains",
+          "params": {
+            "all": [
+              "Echo:"
+            ]
+          }
+        }
+      ],
+      "metadata": {
+        "omega": {
+          "framework": {
+            "agentId": "perf-planner",
+            "bundleId": "nightops-framework",
+            "caseId": "team-smoke"
+          }
+        }
+      },
+      "sessionId": "framework-nightops-framework-perf-planner-team-smoke",
+      "tags": [
+        "framework",
+        "conformance"
+      ]
+    }
+  ],
+  "description": "Code-first conformance suite for AgentSpec perf-planner.",
+  "id": "nightops-framework-perf-planner-agent-eval",
+  "judges": [
+    {
+      "id": "trace-model-turn",
+      "kind": "trace.includes",
+      "params": {
+        "kinds": [
+          "run.started",
+          "model.requested",
+          "model.responded"
+        ]
+      }
+    },
+    {
+      "id": "model-turn-budget",
+      "kind": "trace.max_turns",
+      "params": {
+        "max": 8
+      }
+    }
+  ],
+  "metadata": {
+    "omega": {
+      "framework": {
+        "agentId": "perf-planner",
+        "artifact": "agent_eval_suite",
+        "bundleId": "nightops-framework"
+      }
+    }
+  },
+  "name": "Perf Planner Agent Conformance",
+  "passThreshold": 1
+}

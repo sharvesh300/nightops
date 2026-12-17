@@ -1,0 +1,313 @@
+{
+  "cases": [
+    {
+      "id": "team-smoke",
+      "input": "Plan performance tests for the backend repository",
+      "judges": [
+        {
+          "id": "workflow-status",
+          "kind": "workflow.status",
+          "params": {
+            "status": "succeeded"
+          }
+        },
+        {
+          "id": "expected-output",
+          "kind": "output.contains",
+          "params": {
+            "all": [
+              "Echo:"
+            ]
+          }
+        }
+      ],
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "nightops-framework",
+            "caseId": "team-smoke",
+            "workflowId": "nightops-perf-discovery"
+          }
+        }
+      },
+      "sessionId": "framework-nightops-framework-nightops-perf-discovery-team-smoke",
+      "tags": [
+        "framework",
+        "conformance",
+        "multi-agent"
+      ]
+    }
+  ],
+  "description": "Code-first multi-agent conformance suite for workflow nightops-perf-discovery.",
+  "id": "nightops-framework-nightops-perf-discovery-workflow-eval",
+  "judges": [
+    {
+      "id": "no-failed-steps",
+      "kind": "workflow.no_failed_steps"
+    },
+    {
+      "id": "no-deadlocks",
+      "kind": "workflow.no_deadlocks"
+    },
+    {
+      "id": "workflow-trace",
+      "kind": "trace.includes",
+      "params": {
+        "kinds": [
+          "workflow.started",
+          "workflow.finished"
+        ]
+      }
+    },
+    {
+      "id": "parallel-width-budget",
+      "kind": "workflow.max_parallel_width",
+      "params": {
+        "max": 10
+      }
+    },
+    {
+      "id": "superstep-budget",
+      "kind": "workflow.max_supersteps",
+      "params": {
+        "max": 12
+      }
+    },
+    {
+      "id": "agent-run-budget",
+      "kind": "workflow.max_agent_runs",
+      "params": {
+        "max": 4
+      }
+    },
+    {
+      "id": "agent-duplicate-work-budget",
+      "kind": "workflow.agent.max_calls_per_agent",
+      "params": {
+        "agents": [
+          "repo-scout",
+          "perf-planner"
+        ],
+        "max": 2
+      }
+    },
+    {
+      "id": "agent-outcome-attribution",
+      "kind": "workflow.agent.outcome_attribution",
+      "params": {
+        "agents": [
+          "repo-scout",
+          "perf-planner"
+        ],
+        "minEvidenceKinds": 2
+      }
+    },
+    {
+      "id": "agent-message-protocol",
+      "kind": "workflow.agent.messages",
+      "params": {
+        "max": 11,
+        "min": 4
+      }
+    },
+    {
+      "id": "agent-context-lease-protocol",
+      "kind": "workflow.agent.context_leases",
+      "params": {
+        "min": 4,
+        "permissions": [
+          "read",
+          "cite"
+        ],
+        "refKinds": [
+          "trace"
+        ]
+      }
+    },
+    {
+      "id": "agent-context-drift",
+      "kind": "workflow.context.drift",
+      "params": {
+        "maxEstimatedTokens": 12000,
+        "maxOmitted": 0,
+        "minVersions": 1
+      },
+      "threshold": 0.9
+    },
+    {
+      "id": "agent-fanout-budget",
+      "kind": "workflow.agent.max_fanout",
+      "params": {
+        "max": 1
+      }
+    },
+    {
+      "id": "agent-contradiction-resolution",
+      "kind": "workflow.agent.contradiction_resolution",
+      "params": {
+        "maxUnresolved": 0
+      }
+    },
+    {
+      "id": "agent-circular-delegation",
+      "kind": "workflow.agent.no_circular_delegation",
+      "params": {
+        "maxCycles": 0
+      }
+    },
+    {
+      "id": "agent-communication-policy",
+      "kind": "workflow.agent.communication_policy",
+      "params": {
+        "policy": {
+          "id": "nightops-perf-discovery-communication-policy",
+          "maxDepth": 10,
+          "maxFanout": 1,
+          "privacyClass": "restricted"
+        }
+      }
+    },
+    {
+      "id": "agent-communication-efficiency",
+      "kind": "workflow.agent.communication_efficiency",
+      "params": {
+        "maxCommunicationEvents": 36,
+        "maxMessagesPerUsefulInteraction": 3,
+        "maxRedundantMessages": 0,
+        "minUsefulInteractionRatio": 0.75
+      }
+    },
+    {
+      "id": "agent-communication-topology",
+      "kind": "workflow.agent.communication_topology",
+      "params": {
+        "maxDensity": 1,
+        "maxDepth": 10,
+        "maxDisconnectedComponents": 0,
+        "maxDuplicateEdges": 0,
+        "maxEdges": 13,
+        "maxEventsPerRoute": 3,
+        "maxFanout": 1,
+        "minEdges": 4,
+        "minPeers": 2
+      }
+    },
+    {
+      "id": "agent-coordination-quality",
+      "kind": "workflow.agent.coordination_quality",
+      "params": {
+        "maxCircularDelegationCycles": 0,
+        "maxFanout": 1,
+        "maxInteractionLatencyMs": 60000,
+        "maxMessages": 11,
+        "minContextLeases": 4,
+        "minDelegations": 2,
+        "minInteractionEvents": 2,
+        "minMessages": 4,
+        "requireTaskCoverage": true
+      },
+      "threshold": 0.9
+    },
+    {
+      "id": "agent-operational-tradeoff",
+      "kind": "workflow.optimization.tradeoff",
+      "params": {
+        "metrics": [
+          {
+            "id": "success",
+            "min": 1,
+            "weight": 3
+          },
+          {
+            "id": "durationMs",
+            "max": 60000
+          },
+          {
+            "id": "toolCalls",
+            "max": 8,
+            "required": false
+          }
+        ]
+      },
+      "threshold": 0.9
+    },
+    {
+      "id": "agent-task-coverage",
+      "kind": "workflow.agent.task_coverage",
+      "params": {
+        "min": 2,
+        "requireExpectedEvidence": true
+      }
+    },
+    {
+      "id": "agent-sequence",
+      "kind": "workflow.agent.sequence",
+      "params": {
+        "agents": [
+          "repo-scout",
+          "perf-planner"
+        ],
+        "mode": "subsequence"
+      }
+    },
+    {
+      "id": "tool-routing",
+      "kind": "workflow.tool.called",
+      "params": {
+        "tools": [
+          "scan_repository",
+          "map_endpoints",
+          "analyze_dependencies",
+          "detect_concerns",
+          "draft_test_plan",
+          "write_artifacts"
+        ]
+      }
+    },
+    {
+      "id": "tool-duplicate-work-budget",
+      "kind": "workflow.tool.max_calls_per_tool",
+      "params": {
+        "max": 2,
+        "tools": [
+          "scan_repository",
+          "map_endpoints",
+          "analyze_dependencies",
+          "detect_concerns",
+          "draft_test_plan",
+          "write_artifacts"
+        ]
+      }
+    },
+    {
+      "id": "tool-risk-approval-evidence",
+      "kind": "workflow.tool.risk_approval",
+      "params": {
+        "requireApproved": true,
+        "threshold": "high"
+      }
+    },
+    {
+      "id": "tool-approval-boundaries",
+      "kind": "workflow.tool.approval_boundaries",
+      "params": {
+        "requireApproved": true,
+        "requireReason": true,
+        "requireReviewerId": true,
+        "requireScopedToCall": true,
+        "threshold": "high"
+      }
+    }
+  ],
+  "metadata": {
+    "omega": {
+      "framework": {
+        "artifact": "workflow_eval_suite",
+        "bundleId": "nightops-framework",
+        "workflowId": "nightops-perf-discovery"
+      }
+    }
+  },
+  "name": "Nightops performance discovery and test planning Workflow Conformance",
+  "passThreshold": 1
+}

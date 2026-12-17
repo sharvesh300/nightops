@@ -1,0 +1,38 @@
+{
+  "candidates": [
+    {
+      "description": "Baseline candidate generated from a code-first Omega agent.",
+      "id": "perf-planner-baseline",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "agentId": "perf-planner",
+            "bundleId": "nightops-framework",
+            "role": "baseline"
+          }
+        }
+      },
+      "spec": "../agents/perf-planner.json"
+    }
+  ],
+  "constraints": {
+    "maxFailedScenarios": 0,
+    "maxFailedSuites": 0,
+    "minImprovement": 0,
+    "minScore": 1,
+    "requireAllPassed": true
+  },
+  "evalSuites": [
+    "../evals/nightops-framework-perf-planner-agent-eval.json"
+  ],
+  "id": "nightops-framework-perf-planner-agent-optimization",
+  "metadata": {
+    "omega": {
+      "framework": {
+        "agentId": "perf-planner",
+        "bundleId": "nightops-framework",
+        "optimizer": "agent"
+      }
+    }
+  }
+}

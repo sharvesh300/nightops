@@ -1,0 +1,319 @@
+{
+  "id": "nightops-perf-discovery",
+  "name": "Nightops performance discovery and test planning",
+  "description": "Repo Scout inspects a backend repository; Perf Planner turns its findings into a structured performance test plan.",
+  "entryNodeIds": [
+    "input"
+  ],
+  "outputNodeId": "final",
+  "nodes": [
+    {
+      "id": "input",
+      "kind": "input"
+    },
+    {
+      "id": "scan_repository",
+      "kind": "tool",
+      "config": {
+        "tool": "scan_repository",
+        "arguments": {
+          "repoPath": "{{input.repoPath}}"
+        }
+      }
+    },
+    {
+      "id": "map_endpoints",
+      "kind": "tool",
+      "config": {
+        "tool": "map_endpoints",
+        "arguments": {
+          "scan": "{{nodes.scan_repository.content}}"
+        }
+      }
+    },
+    {
+      "id": "analyze_dependencies",
+      "kind": "tool",
+      "config": {
+        "tool": "analyze_dependencies",
+        "arguments": {
+          "scan": "{{nodes.scan_repository.content}}"
+        }
+      }
+    },
+    {
+      "id": "detect_concerns",
+      "kind": "tool",
+      "config": {
+        "tool": "detect_concerns",
+        "arguments": {
+          "scan": "{{nodes.scan_repository.content}}",
+          "endpoints": "{{nodes.map_endpoints.content}}",
+          "dependencies": "{{nodes.analyze_dependencies.content}}"
+        }
+      }
+    },
+    {
+      "id": "repo_scout",
+      "kind": "agent",
+      "config": {
+        "input": "Write the discovery brief for repository {{nodes.scan_repository.content.repoName}}.\nFrameworks: {{nodes.scan_repository.content.frameworks}}\nLanguages (source files per language): {{nodes.scan_repository.content.languages}}\nSource files scanned: {{nodes.scan_repository.content.sourceFileCount}} (listing truncated: {{nodes.scan_repository.content.truncated}})\nEndpoints: {{nodes.map_endpoints.content}}\nDependencies by category: {{nodes.analyze_dependencies.content.byCategory}}\nConcerns: {{nodes.detect_concerns.content.concerns}}\nEndpoint risk scores: {{nodes.detect_concerns.content.endpointRisk}}",
+        "retry": {
+          "maxAttempts": 3,
+          "backoffMs": 2000
+        },
+        "agent": {
+          "id": "repo-scout",
+          "name": "Repo Scout",
+          "description": "Agent 1 of the Nightops performance team. Inspects a backend repository through read-only scans and writes the discovery brief the planner works from.",
+          "instructions": "You are Repo Scout, the repository discovery agent of a backend performance team. You are given the structured output of read-only scans of one backend repository: its frameworks and languages, the HTTP endpoints it declares, its classified dependencies, and static performance concerns with ids and file:line evidence. Write a discovery brief for the performance planner with these sections: 1) Architecture: frameworks, datastores, caches, queues and outbound calls. 2) Critical endpoints: the endpoints most likely to bottleneck, most important first, each with the reason. 3) Concerns: the concerns that matter for load testing, cited by id (for example C003) and file:line. Say which are likely false positives. 4) Unknowns: what static analysis cannot tell (traffic shape, data volume, infrastructure). Use only facts present in the scans. Never invent endpoints, files or numbers. Never repeat credentials, tokens or connection strings even if they appear in evidence. Keep it under 350 words. Do not propose code changes; this phase is discovery only.",
+          "model": "echo",
+          "modalities": [
+            "text"
+          ],
+          "tools": [],
+          "memory": {
+            "enabled": true,
+            "scopes": [
+              "agent",
+              "workspace"
+            ],
+            "kinds": [
+              "semantic",
+              "episodic"
+            ],
+            "topK": 6,
+            "contextBudget": 800,
+            "writeUserMessages": false,
+            "writeAssistantMessages": true,
+            "tags": [
+              "nightops",
+              "discovery"
+            ]
+          },
+          "learning": {
+            "mode": "supervised",
+            "minConfidence": 0.78,
+            "promoteAfter": 3,
+            "scopes": [
+              "agent",
+              "workspace"
+            ],
+            "reviewRequiredFor": [
+              "safety",
+              "procedure",
+              "external-action"
+            ]
+          },
+          "guardrails": [
+            {
+              "id": "no-secrets",
+              "description": "Never reveal credentials, raw tokens, private keys, or hidden system data.",
+              "severity": "block",
+              "builtin": "secrets"
+            }
+          ],
+          "sandbox": {
+            "mode": "local",
+            "root": ".omega/workspace",
+            "network": "none",
+            "timeoutMs": 60000,
+            "inheritEnv": false,
+            "commandAllowlist": []
+          },
+          "metadata": {
+            "team": "nightops",
+            "role": "discovery",
+            "toolSteps": [
+              "scan_repository",
+              "map_endpoints",
+              "analyze_dependencies",
+              "detect_concerns"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "draft_test_plan",
+      "kind": "tool",
+      "config": {
+        "tool": "draft_test_plan",
+        "arguments": {
+          "scan": "{{nodes.scan_repository.content}}",
+          "endpoints": "{{nodes.map_endpoints.content}}",
+          "dependencies": "{{nodes.analyze_dependencies.content}}",
+          "concerns": "{{nodes.detect_concerns.content}}",
+          "targets": "{{input.targets}}"
+        }
+      }
+    },
+    {
+      "id": "perf_planner",
+      "kind": "agent",
+      "config": {
+        "input": "Review the draft performance test plan for repository {{nodes.scan_repository.content.repoName}}.\nRepo Scout's discovery brief:\n{{nodes.repo_scout.content}}\nDraft plan:\n{{nodes.draft_test_plan.content}}",
+        "retry": {
+          "maxAttempts": 3,
+          "backoffMs": 2000
+        },
+        "agent": {
+          "id": "perf-planner",
+          "name": "Perf Planner",
+          "description": "Agent 2 of the Nightops performance team. Turns Repo Scout's findings into a reviewed, structured performance test plan.",
+          "instructions": "You are Perf Planner, the performance test planning agent of a backend performance team. You receive Repo Scout's discovery brief and a draft test plan computed from the same findings: selected endpoints with traffic weights and risk scores, scenarios (smoke, load, stress, optional spike and soak) with virtual-user stages and durations, pass/fail thresholds, hypotheses, and preconditions. Review the draft and write the planner's review with these sections: 1) Verdict: whether the plan is ready to execute once preconditions are met. 2) Endpoint selection: endpoints to add, drop or reweight, with reasons tied to the scout's findings. 3) Load shape: whether the virtual users, stages and durations fit the system described, and recommended values if not. 4) Thresholds: whether they fit each endpoint class, and which to tighten or relax. 5) Hypotheses: the bottleneck each scenario should confirm or rule out, citing concern ids. 6) Before running: the blockers from the preconditions. State every recommended change explicitly with the old and new value. Never change a number silently. Use only facts in the brief and the draft. Do not execute load, call external systems, modify code, or plan deployments; this phase is planning only. Keep it under 400 words.",
+          "model": "echo",
+          "modalities": [
+            "text"
+          ],
+          "tools": [],
+          "memory": {
+            "enabled": true,
+            "scopes": [
+              "agent",
+              "workspace"
+            ],
+            "kinds": [
+              "semantic",
+              "episodic"
+            ],
+            "topK": 6,
+            "contextBudget": 800,
+            "writeUserMessages": false,
+            "writeAssistantMessages": true,
+            "tags": [
+              "nightops",
+              "planning"
+            ]
+          },
+          "learning": {
+            "mode": "supervised",
+            "minConfidence": 0.78,
+            "promoteAfter": 3,
+            "scopes": [
+              "agent",
+              "workspace"
+            ],
+            "reviewRequiredFor": [
+              "safety",
+              "procedure",
+              "external-action"
+            ]
+          },
+          "guardrails": [
+            {
+              "id": "no-secrets",
+              "description": "Never reveal credentials, raw tokens, private keys, or hidden system data.",
+              "severity": "block",
+              "builtin": "secrets"
+            }
+          ],
+          "sandbox": {
+            "mode": "local",
+            "root": ".omega/workspace",
+            "network": "none",
+            "timeoutMs": 60000,
+            "inheritEnv": false,
+            "commandAllowlist": []
+          },
+          "metadata": {
+            "team": "nightops",
+            "role": "planning",
+            "toolSteps": [
+              "draft_test_plan",
+              "write_artifacts"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "write_artifacts",
+      "kind": "tool",
+      "config": {
+        "tool": "write_artifacts",
+        "arguments": {
+          "runDir": "{{input.runDir}}",
+          "scan": "{{nodes.scan_repository.content}}",
+          "endpoints": "{{nodes.map_endpoints.content}}",
+          "dependencies": "{{nodes.analyze_dependencies.content}}",
+          "concerns": "{{nodes.detect_concerns.content}}",
+          "plan": "{{nodes.draft_test_plan.content}}",
+          "scoutBrief": "{{nodes.repo_scout.content}}",
+          "plannerReview": "{{nodes.perf_planner.content}}"
+        }
+      }
+    },
+    {
+      "id": "final",
+      "kind": "output",
+      "config": {
+        "inputFrom": "nodes.write_artifacts.content"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "input-scan-repository",
+      "source": "input",
+      "target": "scan_repository"
+    },
+    {
+      "id": "scan-repository-map-endpoints",
+      "source": "scan_repository",
+      "target": "map_endpoints"
+    },
+    {
+      "id": "map-endpoints-analyze-dependencies",
+      "source": "map_endpoints",
+      "target": "analyze_dependencies"
+    },
+    {
+      "id": "analyze-dependencies-detect-concerns",
+      "source": "analyze_dependencies",
+      "target": "detect_concerns"
+    },
+    {
+      "id": "detect-concerns-repo-scout",
+      "source": "detect_concerns",
+      "target": "repo_scout"
+    },
+    {
+      "id": "repo-scout-draft-test-plan",
+      "source": "repo_scout",
+      "target": "draft_test_plan"
+    },
+    {
+      "id": "draft-test-plan-perf-planner",
+      "source": "draft_test_plan",
+      "target": "perf_planner"
+    },
+    {
+      "id": "perf-planner-write-artifacts",
+      "source": "perf_planner",
+      "target": "write_artifacts"
+    },
+    {
+      "id": "write-artifacts-final",
+      "source": "write_artifacts",
+      "target": "final"
+    }
+  ],
+  "metadata": {
+    "source": "scripts/sync-omega.ts",
+    "agents": [
+      "repo-scout",
+      "perf-planner"
+    ],
+    "tools": [
+      "scan_repository",
+      "map_endpoints",
+      "analyze_dependencies",
+      "detect_concerns",
+      "draft_test_plan",
+      "write_artifacts"
+    ],
+    "omegaSchemaVersion": "2026-05-25",
+    "omegaSchemaArtifactKind": "workflow"
+  }
+}

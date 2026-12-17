@@ -1,0 +1,306 @@
+{
+  "id": "nightops",
+  "name": "Nightops",
+  "instructions": "Coordinate the Nightops performance team. Repo Scout inspects one backend repository through read-only tools (scan_repository, map_endpoints, analyze_dependencies, detect_concerns) and writes a discovery brief citing concern ids and file:line evidence. Perf Planner turns those findings into a structured performance test plan (draft_test_plan): endpoint selection and traffic mix, virtual users, stage durations and pass/fail thresholds, then reviews it; write_artifacts saves the plan to the run folder. Work from tool evidence only and never invent endpoints or numbers. This phase plans only: do not execute load, integrate monitoring, modify code or deploy. Escalate to a human reviewer before any external, irreversible or policy-sensitive action.",
+  "model": "echo",
+  "description": "Nightops performance team: Repo Scout (repository discovery) and Perf Planner (performance test planning). Automated backend performance testing, bottleneck diagnosis and evidence-based optimization. Phase 1: repository discovery (Repo Scout) and structured performance test planning (Perf Planner).",
+  "modalities": [
+    "text"
+  ],
+  "tools": [
+    "scan_repository",
+    "map_endpoints",
+    "analyze_dependencies",
+    "detect_concerns",
+    "draft_test_plan",
+    "write_artifacts"
+  ],
+  "skills": [],
+  "handoffs": [
+    "human-reviewer"
+  ],
+  "handoffPolicies": [
+    {
+      "toAgentId": "human-reviewer",
+      "purpose": "Route a plan to a human reviewer before any later phase executes load or takes external action.",
+      "trustLevel": "review_required",
+      "requireApproval": true,
+      "budget": {
+        "maxDurationMs": 120000,
+        "maxModelCalls": 8,
+        "maxToolCalls": 6
+      },
+      "expectedEvidence": [
+        "handoff_reason",
+        "context_summary",
+        "peer_result"
+      ]
+    }
+  ],
+  "memory": {
+    "enabled": true,
+    "scopes": [
+      "agent",
+      "workspace"
+    ],
+    "kinds": [
+      "semantic",
+      "procedural",
+      "episodic"
+    ],
+    "topK": 8,
+    "contextBudget": 1200,
+    "writeUserMessages": true,
+    "writeAssistantMessages": true,
+    "tags": [
+      "nightops",
+      "performance",
+      "governed"
+    ]
+  },
+  "learning": {
+    "mode": "supervised",
+    "minConfidence": 0.78,
+    "promoteAfter": 3,
+    "scopes": [
+      "agent",
+      "workspace"
+    ],
+    "reviewRequiredFor": [
+      "safety",
+      "procedure",
+      "external-action"
+    ]
+  },
+  "guardrails": [
+    {
+      "id": "no-secrets",
+      "description": "Never reveal credentials, raw tokens, private keys, or hidden system data.",
+      "severity": "block",
+      "builtin": "secrets"
+    },
+    {
+      "id": "approval-for-external-actions",
+      "description": "Require explicit approval before external side effects, commitments, sends, deletes, purchases, or policy-sensitive changes.",
+      "severity": "warn"
+    }
+  ],
+  "metadata": {
+    "omegaBuilderBrief": {
+      "source": "brief-compiler",
+      "brief": "Automated backend performance testing, bottleneck diagnosis and evidence-based optimization. Phase 1: repository discovery (Repo Scout) and structured performance test planning (Perf Planner).",
+      "category": "enterprise",
+      "signals": [
+        "governed"
+      ],
+      "tools": [
+        "scan_repository",
+        "map_endpoints",
+        "analyze_dependencies",
+        "detect_concerns",
+        "draft_test_plan",
+        "write_artifacts"
+      ],
+      "skills": [],
+      "handoffs": [
+        "human-reviewer"
+      ],
+      "recommendedTools": [
+        "scan_repository",
+        "map_endpoints",
+        "analyze_dependencies",
+        "detect_concerns",
+        "draft_test_plan",
+        "write_artifacts"
+      ],
+      "recommendedSkills": [],
+      "recommendedHandoffs": [
+        "human-reviewer"
+      ],
+      "guardrails": [
+        "no-secrets",
+        "approval-for-external-actions"
+      ]
+    },
+    "omegaInit": {
+      "source": "omega init",
+      "brief": "Build a reliable local agent for Nightops.",
+      "generatedAt": "2026-12-17T07:02:30.048Z",
+      "sandboxMode": "local"
+    },
+    "omegaSchemaVersion": "2026-05-25",
+    "omegaSchemaArtifactKind": "agent_spec",
+    "omegaBlueprint": {
+      "id": "nightops-blueprint",
+      "name": "Nightops Blueprint",
+      "entryNodeId": "agent",
+      "releaseGates": [
+        {
+          "nodeId": "eval_gate",
+          "kind": "eval",
+          "id": "quality-gate",
+          "required": true,
+          "command": "omega eval --spec omega.agent.json --suite examples/omega.eval.json"
+        },
+        {
+          "nodeId": "simulation_gate",
+          "kind": "simulation",
+          "id": "conversation-gate",
+          "required": true,
+          "command": "omega simulate --spec omega.agent.json --scenario examples/omega.simulation.json"
+        },
+        {
+          "nodeId": "optimization_gate",
+          "kind": "optimization",
+          "id": "safe-optimizer",
+          "required": true,
+          "command": "omega optimize --plan examples/omega.optimize.json"
+        }
+      ],
+      "modules": [
+        {
+          "nodeId": "agent",
+          "kind": "agent",
+          "label": "Nightops",
+          "status": "compiled",
+          "detail": "Nightops performance team: Repo Scout (repository discovery) and Perf Planner (performance test planning). Automated backend performance testing, bottleneck diagnosis and evidence-based optimization. Phase 1: repository discovery (Repo Scout) and structured performance test planning (Perf Planner)."
+        },
+        {
+          "nodeId": "model",
+          "kind": "model",
+          "label": "echo",
+          "status": "compiled",
+          "detail": "echo with text modalities"
+        },
+        {
+          "nodeId": "tool_scan_repository",
+          "kind": "tool",
+          "label": "scan_repository",
+          "status": "compiled",
+          "detail": "scan_repository"
+        },
+        {
+          "nodeId": "tool_map_endpoints",
+          "kind": "tool",
+          "label": "map_endpoints",
+          "status": "compiled",
+          "detail": "map_endpoints"
+        },
+        {
+          "nodeId": "tool_analyze_dependencies",
+          "kind": "tool",
+          "label": "analyze_dependencies",
+          "status": "compiled",
+          "detail": "analyze_dependencies"
+        },
+        {
+          "nodeId": "tool_detect_concerns",
+          "kind": "tool",
+          "label": "detect_concerns",
+          "status": "compiled",
+          "detail": "detect_concerns"
+        },
+        {
+          "nodeId": "tool_draft_test_plan",
+          "kind": "tool",
+          "label": "draft_test_plan",
+          "status": "compiled",
+          "detail": "draft_test_plan"
+        },
+        {
+          "nodeId": "tool_write_artifacts",
+          "kind": "tool",
+          "label": "write_artifacts",
+          "status": "compiled",
+          "detail": "write_artifacts"
+        },
+        {
+          "nodeId": "handoff_human_reviewer",
+          "kind": "handoff",
+          "label": "human-reviewer",
+          "status": "compiled",
+          "detail": "human-reviewer route; review_required; 120000ms budget"
+        },
+        {
+          "nodeId": "memory",
+          "kind": "memory",
+          "label": "Memory",
+          "status": "compiled",
+          "detail": "enabled across agent, workspace"
+        },
+        {
+          "nodeId": "learning",
+          "kind": "learning",
+          "label": "Learning",
+          "status": "compiled",
+          "detail": "mode supervised"
+        },
+        {
+          "nodeId": "sandbox",
+          "kind": "sandbox",
+          "label": "Sandbox",
+          "status": "compiled",
+          "detail": "mode local"
+        },
+        {
+          "nodeId": "guardrail_no_secrets",
+          "kind": "guardrail",
+          "label": "no-secrets",
+          "status": "compiled",
+          "detail": "Never reveal credentials, raw tokens, private keys, or hidden system data."
+        },
+        {
+          "nodeId": "guardrail_approval_for_external_actions",
+          "kind": "guardrail",
+          "label": "approval-for-external-actions",
+          "status": "compiled",
+          "detail": "Require explicit approval before external side effects, commitments, sends, deletes, purchases, or policy-sensitive changes."
+        },
+        {
+          "nodeId": "eval_gate",
+          "kind": "eval",
+          "label": "Eval gate",
+          "status": "compiled",
+          "detail": "required release gate"
+        },
+        {
+          "nodeId": "simulation_gate",
+          "kind": "simulation",
+          "label": "Simulation gate",
+          "status": "compiled",
+          "detail": "required release gate"
+        },
+        {
+          "nodeId": "optimization_gate",
+          "kind": "optimization",
+          "label": "Optimization gate",
+          "status": "compiled",
+          "detail": "required release gate"
+        },
+        {
+          "nodeId": "deployment",
+          "kind": "deployment",
+          "label": "Deployment",
+          "status": "ignored",
+          "detail": "CLI, API worker, container, or embedded SDK target"
+        }
+      ]
+    },
+    "omegaTeam": {
+      "agents": [
+        "agents/repo-scout.agent.json",
+        "agents/perf-planner.agent.json"
+      ],
+      "workflow": "omega.workflow.json",
+      "entry": "src/cli.ts"
+    }
+  },
+  "sandbox": {
+    "mode": "local",
+    "root": ".omega/workspace",
+    "network": "none",
+    "timeoutMs": 60000,
+    "inheritEnv": false,
+    "commandAllowlist": []
+  }
+}

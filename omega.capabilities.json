@@ -1,0 +1,249 @@
+{
+  "protocol": "omega-project-capabilities/v0",
+  "metadata": {
+    "source": "scripts/sync-omega.ts",
+    "agentId": "nightops",
+    "note": "Declarations of the tools omega.agent.json names, generated from src/tools. The omega CLI runs declared tools as stubs; the real implementations run through the SDK (npm start)."
+  },
+  "tools": [
+    {
+      "name": "scan_repository",
+      "description": "Inventory a local backend repository: languages, frameworks, dependency manifests and source files.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "repoPath": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "repoPath"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Scan repository",
+        "readOnly": true,
+        "destructive": false,
+        "idempotent": true,
+        "risk": "low",
+        "approval": {
+          "mode": "never",
+          "reason": "Reads the local repository only; no network, no writes."
+        },
+        "provenance": {
+          "kind": "local",
+          "source": "nightops"
+        }
+      }
+    },
+    {
+      "name": "map_endpoints",
+      "description": "Find the HTTP endpoints a repository declares (Express/Fastify/Koa, NestJS, FastAPI/Flask, Django, Spring, Go routers, Rails).",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "scan": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "scan"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Map endpoints",
+        "readOnly": true,
+        "destructive": false,
+        "idempotent": true,
+        "risk": "low",
+        "approval": {
+          "mode": "never",
+          "reason": "Reads the local repository only; no network, no writes."
+        },
+        "provenance": {
+          "kind": "local",
+          "source": "nightops"
+        }
+      }
+    },
+    {
+      "name": "analyze_dependencies",
+      "description": "Parse dependency manifests and classify datastores, ORMs, caches, queues, HTTP clients and auth libraries.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "scan": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "scan"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Analyze dependencies",
+        "readOnly": true,
+        "destructive": false,
+        "idempotent": true,
+        "risk": "low",
+        "approval": {
+          "mode": "never",
+          "reason": "Reads the local repository only; no network, no writes."
+        },
+        "provenance": {
+          "kind": "local",
+          "source": "nightops"
+        }
+      }
+    },
+    {
+      "name": "detect_concerns",
+      "description": "Flag likely performance concerns (N+1 access, blocking I/O, unbounded queries, missing timeouts) with file:line evidence.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dependencies": {
+            "type": "object"
+          },
+          "endpoints": {
+            "type": "array"
+          },
+          "scan": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "scan",
+          "endpoints",
+          "dependencies"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Detect performance concerns",
+        "readOnly": true,
+        "destructive": false,
+        "idempotent": true,
+        "risk": "low",
+        "approval": {
+          "mode": "never",
+          "reason": "Reads the local repository only; no network, no writes."
+        },
+        "provenance": {
+          "kind": "local",
+          "source": "nightops"
+        }
+      }
+    },
+    {
+      "name": "draft_test_plan",
+      "description": "Turn discovery findings into a structured performance test plan: endpoint mix, scenarios, virtual users, durations and thresholds.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "concerns": {
+            "type": "object"
+          },
+          "dependencies": {
+            "type": "object"
+          },
+          "endpoints": {
+            "type": "array"
+          },
+          "scan": {
+            "type": "object"
+          },
+          "targets": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "scan",
+          "endpoints",
+          "dependencies",
+          "concerns",
+          "targets"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Draft test plan",
+        "readOnly": true,
+        "destructive": false,
+        "idempotent": true,
+        "risk": "low",
+        "approval": {
+          "mode": "never",
+          "reason": "Pure computation over discovery output."
+        },
+        "provenance": {
+          "kind": "local",
+          "source": "nightops"
+        }
+      }
+    },
+    {
+      "name": "write_artifacts",
+      "description": "Write discovery.json, test-plan.json and test-plan.md into this run's folder under runs/.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "concerns": {
+            "type": "object"
+          },
+          "dependencies": {
+            "type": "object"
+          },
+          "endpoints": {
+            "type": "array"
+          },
+          "plan": {
+            "type": "object"
+          },
+          "plannerReview": {
+            "type": "string"
+          },
+          "runDir": {
+            "type": "string"
+          },
+          "scan": {
+            "type": "object"
+          },
+          "scoutBrief": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "runDir",
+          "scan",
+          "endpoints",
+          "dependencies",
+          "concerns",
+          "plan",
+          "scoutBrief",
+          "plannerReview"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Write run artifacts",
+        "readOnly": false,
+        "destructive": false,
+        "idempotent": true,
+        "risk": "low",
+        "approval": {
+          "mode": "never",
+          "reason": "Writes only inside this run's folder under runs/."
+        },
+        "provenance": {
+          "kind": "local",
+          "source": "nightops"
+        }
+      }
+    }
+  ],
+  "skills": []
+}

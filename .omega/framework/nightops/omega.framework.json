@@ -1,0 +1,809 @@
+{
+  "files": [
+    {
+      "artifactId": "agent_spec_nightops-json",
+      "fingerprint": "fnv1a64:3fd3c4c90e983d7d",
+      "id": "nightops",
+      "kind": "agent_spec",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "nightops",
+            "kind": "agent_spec"
+          }
+        }
+      },
+      "path": ".omega/framework/nightops/agents/nightops.json",
+      "uri": "omega://framework/nightops-framework/agents/nightops.json"
+    },
+    {
+      "artifactId": "agent_spec_repo-scout-json",
+      "fingerprint": "fnv1a64:fe92bdbc38f87dd5",
+      "id": "repo-scout",
+      "kind": "agent_spec",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "repo-scout",
+            "kind": "agent_spec"
+          }
+        }
+      },
+      "path": ".omega/framework/nightops/agents/repo-scout.json",
+      "uri": "omega://framework/nightops-framework/agents/repo-scout.json"
+    },
+    {
+      "artifactId": "agent_spec_perf-planner-json",
+      "fingerprint": "fnv1a64:37dd24022f444968",
+      "id": "perf-planner",
+      "kind": "agent_spec",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "perf-planner",
+            "kind": "agent_spec"
+          }
+        }
+      },
+      "path": ".omega/framework/nightops/agents/perf-planner.json",
+      "uri": "omega://framework/nightops-framework/agents/perf-planner.json"
+    },
+    {
+      "artifactId": "workflow_nightops-perf-discovery-json",
+      "fingerprint": "fnv1a64:8f3ea1a42a40cdc2",
+      "id": "nightops-perf-discovery",
+      "kind": "workflow",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "nightops-perf-discovery",
+            "kind": "workflow"
+          }
+        }
+      },
+      "path": ".omega/framework/nightops/workflows/nightops-perf-discovery.json",
+      "uri": "omega://framework/nightops-framework/workflows/nightops-perf-discovery.json"
+    },
+    {
+      "artifactId": "eval_nightops-framework-nightops-agent-eval-json",
+      "fingerprint": "fnv1a64:c3b07751667a74b4",
+      "id": "nightops-framework-nightops-agent-eval",
+      "kind": "eval_suite",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "nightops-framework-nightops-agent-eval",
+            "kind": "eval_suite"
+          }
+        }
+      },
+      "path": ".omega/framework/nightops/evals/nightops-framework-nightops-agent-eval.json",
+      "uri": "omega://framework/nightops-framework/evals/nightops-framework-nightops-agent-eval.json"
+    },
+    {
+      "artifactId": "eval_nightops-framework-repo-scout-agent-eval-json",
+      "fingerprint": "fnv1a64:b7ab0e8621ed8f66",
+      "id": "nightops-framework-repo-scout-agent-eval",
+      "kind": "eval_suite",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "nightops-framework-repo-scout-agent-eval",
+            "kind": "eval_suite"
+          }
+        }
+      },
+      "path": ".omega/framework/nightops/evals/nightops-framework-repo-scout-agent-eval.json",
+      "uri": "omega://framework/nightops-framework/evals/nightops-framework-repo-scout-agent-eval.json"
+    },
+    {
+      "artifactId": "eval_nightops-framework-perf-planner-agent-eval-json",
+      "fingerprint": "fnv1a64:43cfdb4db6fe98be",
+      "id": "nightops-framework-perf-planner-agent-eval",
+      "kind": "eval_suite",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "nightops-framework-perf-planner-agent-eval",
+            "kind": "eval_suite"
+          }
+        }
+      },
+      "path": ".omega/framework/nightops/evals/nightops-framework-perf-planner-agent-eval.json",
+      "uri": "omega://framework/nightops-framework/evals/nightops-framework-perf-planner-agent-eval.json"
+    },
+    {
+      "artifactId": "eval_nightops-framework-nightops-perf-discovery-workflow-eval-json",
+      "fingerprint": "fnv1a64:1b2c631024c42b91",
+      "id": "nightops-framework-nightops-perf-discovery-workflow-eval",
+      "kind": "workflow_eval_suite",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "nightops-framework-nightops-perf-discovery-workflow-eval",
+            "kind": "workflow_eval_suite"
+          }
+        }
+      },
+      "path": ".omega/framework/nightops/workflow-evals/nightops-framework-nightops-perf-discovery-workflow-eval.json",
+      "uri": "omega://framework/nightops-framework/workflow-evals/nightops-framework-nightops-perf-discovery-workflow-eval.json"
+    },
+    {
+      "artifactId": "custom_nightops-framework-nightops-agent-optimization-json",
+      "fingerprint": "fnv1a64:9902c7fa5780ec31",
+      "id": "nightops-framework-nightops-agent-optimization",
+      "kind": "agent_optimization_plan",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "nightops-framework-nightops-agent-optimization",
+            "kind": "agent_optimization_plan"
+          }
+        }
+      },
+      "path": ".omega/framework/nightops/optimizations/nightops-framework-nightops-agent-optimization.json",
+      "uri": "omega://framework/nightops-framework/optimizations/nightops-framework-nightops-agent-optimization.json"
+    },
+    {
+      "artifactId": "custom_nightops-framework-repo-scout-agent-optimization-json",
+      "fingerprint": "fnv1a64:bd07b18be812b1db",
+      "id": "nightops-framework-repo-scout-agent-optimization",
+      "kind": "agent_optimization_plan",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "nightops-framework-repo-scout-agent-optimization",
+            "kind": "agent_optimization_plan"
+          }
+        }
+      },
+      "path": ".omega/framework/nightops/optimizations/nightops-framework-repo-scout-agent-optimization.json",
+      "uri": "omega://framework/nightops-framework/optimizations/nightops-framework-repo-scout-agent-optimization.json"
+    },
+    {
+      "artifactId": "custom_nightops-framework-perf-planner-agent-optimization-json",
+      "fingerprint": "fnv1a64:8dfbfe88d8f33c05",
+      "id": "nightops-framework-perf-planner-agent-optimization",
+      "kind": "agent_optimization_plan",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "nightops-framework-perf-planner-agent-optimization",
+            "kind": "agent_optimization_plan"
+          }
+        }
+      },
+      "path": ".omega/framework/nightops/optimizations/nightops-framework-perf-planner-agent-optimization.json",
+      "uri": "omega://framework/nightops-framework/optimizations/nightops-framework-perf-planner-agent-optimization.json"
+    },
+    {
+      "artifactId": "custom_nightops-framework-nightops-perf-discovery-workflow-optimization-json",
+      "fingerprint": "fnv1a64:b0beec8a1a76011a",
+      "id": "nightops-framework-nightops-perf-discovery-workflow-optimization",
+      "kind": "workflow_optimization_plan",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "contentType": "application/json",
+            "id": "nightops-framework-nightops-perf-discovery-workflow-optimization",
+            "kind": "workflow_optimization_plan"
+          }
+        }
+      },
+      "path": ".omega/framework/nightops/optimizations/nightops-framework-nightops-perf-discovery-workflow-optimization.json",
+      "uri": "omega://framework/nightops-framework/optimizations/nightops-framework-nightops-perf-discovery-workflow-optimization.json"
+    }
+  ],
+  "id": "nightops-framework",
+  "metadata": {
+    "omega": {
+      "framework": {
+        "agents": 3,
+        "bundleId": "nightops-framework",
+        "evalSuites": 3,
+        "files": 12,
+        "manifest": "omega.framework",
+        "optimizationPlans": 4,
+        "releaseArtifacts": 12,
+        "releaseCommandPlan": {
+          "bundleId": "nightops-framework",
+          "command": "omega",
+          "commands": [
+            {
+              "args": [
+                "omega",
+                "framework",
+                "check",
+                ".omega/framework/nightops/omega.framework.json",
+                "--json"
+              ],
+              "id": "nightops-framework-framework-check",
+              "label": "Check framework bundle",
+              "metadata": {
+                "bundleId": "nightops-framework",
+                "kind": "framework_check"
+              },
+              "produces": [
+                ".omega/framework/nightops-framework.framework-check.json"
+              ],
+              "stdoutPath": ".omega/framework/nightops-framework.framework-check.json"
+            },
+            {
+              "args": [
+                "omega",
+                "eval",
+                "--spec",
+                ".omega/framework/nightops/agents/nightops.json",
+                "--suite",
+                ".omega/framework/nightops/evals/nightops-framework-nightops-agent-eval.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/nightops/agents/nightops.json",
+                ".omega/framework/nightops/evals/nightops-framework-nightops-agent-eval.json"
+              ],
+              "id": "nightops-framework-nightops-agent-eval-eval",
+              "label": "Run agent eval nightops-framework-nightops-agent-eval",
+              "metadata": {
+                "agentId": "nightops",
+                "bundleId": "nightops-framework",
+                "evalSuiteId": "nightops-framework-nightops-agent-eval",
+                "kind": "agent_eval"
+              },
+              "produces": [
+                ".omega/framework/nightops-framework-nightops-agent-eval.eval.json"
+              ],
+              "stdoutPath": ".omega/framework/nightops-framework-nightops-agent-eval.eval.json"
+            },
+            {
+              "args": [
+                "omega",
+                "eval",
+                "--spec",
+                ".omega/framework/nightops/agents/repo-scout.json",
+                "--suite",
+                ".omega/framework/nightops/evals/nightops-framework-repo-scout-agent-eval.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/nightops/agents/repo-scout.json",
+                ".omega/framework/nightops/evals/nightops-framework-repo-scout-agent-eval.json"
+              ],
+              "id": "nightops-framework-repo-scout-agent-eval-eval",
+              "label": "Run agent eval nightops-framework-repo-scout-agent-eval",
+              "metadata": {
+                "agentId": "repo-scout",
+                "bundleId": "nightops-framework",
+                "evalSuiteId": "nightops-framework-repo-scout-agent-eval",
+                "kind": "agent_eval"
+              },
+              "produces": [
+                ".omega/framework/nightops-framework-repo-scout-agent-eval.eval.json"
+              ],
+              "stdoutPath": ".omega/framework/nightops-framework-repo-scout-agent-eval.eval.json"
+            },
+            {
+              "args": [
+                "omega",
+                "eval",
+                "--spec",
+                ".omega/framework/nightops/agents/perf-planner.json",
+                "--suite",
+                ".omega/framework/nightops/evals/nightops-framework-perf-planner-agent-eval.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/nightops/agents/perf-planner.json",
+                ".omega/framework/nightops/evals/nightops-framework-perf-planner-agent-eval.json"
+              ],
+              "id": "nightops-framework-perf-planner-agent-eval-eval",
+              "label": "Run agent eval nightops-framework-perf-planner-agent-eval",
+              "metadata": {
+                "agentId": "perf-planner",
+                "bundleId": "nightops-framework",
+                "evalSuiteId": "nightops-framework-perf-planner-agent-eval",
+                "kind": "agent_eval"
+              },
+              "produces": [
+                ".omega/framework/nightops-framework-perf-planner-agent-eval.eval.json"
+              ],
+              "stdoutPath": ".omega/framework/nightops-framework-perf-planner-agent-eval.eval.json"
+            },
+            {
+              "args": [
+                "omega",
+                "workflow",
+                "eval",
+                ".omega/framework/nightops/workflows/nightops-perf-discovery.json",
+                "--suite",
+                ".omega/framework/nightops/workflow-evals/nightops-framework-nightops-perf-discovery-workflow-eval.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/nightops/workflows/nightops-perf-discovery.json",
+                ".omega/framework/nightops/workflow-evals/nightops-framework-nightops-perf-discovery-workflow-eval.json"
+              ],
+              "id": "nightops-framework-nightops-perf-discovery-workflow-eval-workflow-eval",
+              "label": "Run workflow eval nightops-framework-nightops-perf-discovery-workflow-eval",
+              "metadata": {
+                "bundleId": "nightops-framework",
+                "evalSuiteId": "nightops-framework-nightops-perf-discovery-workflow-eval",
+                "kind": "workflow_eval",
+                "workflowId": "nightops-perf-discovery"
+              },
+              "produces": [
+                ".omega/framework/nightops-framework-nightops-perf-discovery-workflow-eval.workflow-eval.json"
+              ],
+              "stdoutPath": ".omega/framework/nightops-framework-nightops-perf-discovery-workflow-eval.workflow-eval.json"
+            },
+            {
+              "args": [
+                "omega",
+                "optimize",
+                "--plan",
+                ".omega/framework/nightops/optimizations/nightops-framework-nightops-agent-optimization.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/nightops/optimizations/nightops-framework-nightops-agent-optimization.json"
+              ],
+              "id": "nightops-framework-nightops-agent-optimization-optimization",
+              "label": "Run agent optimization nightops-framework-nightops-agent-optimization",
+              "metadata": {
+                "bundleId": "nightops-framework",
+                "kind": "agent_optimization",
+                "optimizationPlanId": "nightops-framework-nightops-agent-optimization"
+              },
+              "produces": [
+                ".omega/framework/nightops-framework-nightops-agent-optimization.optimization.json"
+              ],
+              "stdoutPath": ".omega/framework/nightops-framework-nightops-agent-optimization.optimization.json"
+            },
+            {
+              "args": [
+                "omega",
+                "optimize",
+                "--plan",
+                ".omega/framework/nightops/optimizations/nightops-framework-repo-scout-agent-optimization.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/nightops/optimizations/nightops-framework-repo-scout-agent-optimization.json"
+              ],
+              "id": "nightops-framework-repo-scout-agent-optimization-optimization",
+              "label": "Run agent optimization nightops-framework-repo-scout-agent-optimization",
+              "metadata": {
+                "bundleId": "nightops-framework",
+                "kind": "agent_optimization",
+                "optimizationPlanId": "nightops-framework-repo-scout-agent-optimization"
+              },
+              "produces": [
+                ".omega/framework/nightops-framework-repo-scout-agent-optimization.optimization.json"
+              ],
+              "stdoutPath": ".omega/framework/nightops-framework-repo-scout-agent-optimization.optimization.json"
+            },
+            {
+              "args": [
+                "omega",
+                "optimize",
+                "--plan",
+                ".omega/framework/nightops/optimizations/nightops-framework-perf-planner-agent-optimization.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/nightops/optimizations/nightops-framework-perf-planner-agent-optimization.json"
+              ],
+              "id": "nightops-framework-perf-planner-agent-optimization-optimization",
+              "label": "Run agent optimization nightops-framework-perf-planner-agent-optimization",
+              "metadata": {
+                "bundleId": "nightops-framework",
+                "kind": "agent_optimization",
+                "optimizationPlanId": "nightops-framework-perf-planner-agent-optimization"
+              },
+              "produces": [
+                ".omega/framework/nightops-framework-perf-planner-agent-optimization.optimization.json"
+              ],
+              "stdoutPath": ".omega/framework/nightops-framework-perf-planner-agent-optimization.optimization.json"
+            },
+            {
+              "args": [
+                "omega",
+                "workflow",
+                "optimize",
+                "--plan",
+                ".omega/framework/nightops/optimizations/nightops-framework-nightops-perf-discovery-workflow-optimization.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/nightops/optimizations/nightops-framework-nightops-perf-discovery-workflow-optimization.json"
+              ],
+              "id": "nightops-framework-nightops-perf-discovery-workflow-optimization-optimization",
+              "label": "Run workflow optimization nightops-framework-nightops-perf-discovery-workflow-optimization",
+              "metadata": {
+                "bundleId": "nightops-framework",
+                "kind": "workflow_optimization",
+                "optimizationPlanId": "nightops-framework-nightops-perf-discovery-workflow-optimization"
+              },
+              "produces": [
+                ".omega/framework/nightops-framework-nightops-perf-discovery-workflow-optimization.workflow-optimization.json"
+              ],
+              "stdoutPath": ".omega/framework/nightops-framework-nightops-perf-discovery-workflow-optimization.workflow-optimization.json"
+            },
+            {
+              "args": [
+                "omega",
+                "release",
+                "create",
+                "--spec",
+                ".omega/framework/nightops/agents/nightops.json",
+                "--store",
+                ".omega/releases.json",
+                "--policy",
+                "{\"id\":\"framework-agent-release\",\"requireContract\":true,\"requireContractPolicy\":true,\"requireFrameworkCheck\":true,\"requireEvalPass\":true,\"requireOptimizationEvidence\":true,\"requireManualApproval\":false,\"allowWarnings\":false}",
+                "--framework-check-result",
+                ".omega/framework/nightops-framework.framework-check.json",
+                "--eval-result",
+                ".omega/framework/nightops-framework-nightops-agent-eval.eval.json",
+                "--optimization-result",
+                ".omega/framework/nightops-framework-nightops-agent-optimization.optimization.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/nightops/agents/nightops.json",
+                ".omega/framework/nightops-framework.framework-check.json",
+                ".omega/framework/nightops-framework-nightops-agent-eval.eval.json",
+                ".omega/framework/nightops-framework-nightops-agent-optimization.optimization.json"
+              ],
+              "id": "nightops-framework-nightops-agent-optimization-release",
+              "label": "Create governed agent release nightops",
+              "metadata": {
+                "agentId": "nightops",
+                "bundleId": "nightops-framework",
+                "kind": "agent_release",
+                "optimizationPlanId": "nightops-framework-nightops-agent-optimization"
+              },
+              "produces": [
+                ".omega/framework/nightops-framework-nightops-agent-optimization.release.json"
+              ],
+              "stdoutPath": ".omega/framework/nightops-framework-nightops-agent-optimization.release.json"
+            },
+            {
+              "args": [
+                "omega",
+                "release",
+                "create",
+                "--spec",
+                ".omega/framework/nightops/agents/repo-scout.json",
+                "--store",
+                ".omega/releases.json",
+                "--policy",
+                "{\"id\":\"framework-agent-release\",\"requireContract\":true,\"requireContractPolicy\":true,\"requireFrameworkCheck\":true,\"requireEvalPass\":true,\"requireOptimizationEvidence\":true,\"requireManualApproval\":false,\"allowWarnings\":false}",
+                "--framework-check-result",
+                ".omega/framework/nightops-framework.framework-check.json",
+                "--eval-result",
+                ".omega/framework/nightops-framework-repo-scout-agent-eval.eval.json",
+                "--optimization-result",
+                ".omega/framework/nightops-framework-repo-scout-agent-optimization.optimization.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/nightops/agents/repo-scout.json",
+                ".omega/framework/nightops-framework.framework-check.json",
+                ".omega/framework/nightops-framework-repo-scout-agent-eval.eval.json",
+                ".omega/framework/nightops-framework-repo-scout-agent-optimization.optimization.json"
+              ],
+              "id": "nightops-framework-repo-scout-agent-optimization-release",
+              "label": "Create governed agent release repo-scout",
+              "metadata": {
+                "agentId": "repo-scout",
+                "bundleId": "nightops-framework",
+                "kind": "agent_release",
+                "optimizationPlanId": "nightops-framework-repo-scout-agent-optimization"
+              },
+              "produces": [
+                ".omega/framework/nightops-framework-repo-scout-agent-optimization.release.json"
+              ],
+              "stdoutPath": ".omega/framework/nightops-framework-repo-scout-agent-optimization.release.json"
+            },
+            {
+              "args": [
+                "omega",
+                "release",
+                "create",
+                "--spec",
+                ".omega/framework/nightops/agents/perf-planner.json",
+                "--store",
+                ".omega/releases.json",
+                "--policy",
+                "{\"id\":\"framework-agent-release\",\"requireContract\":true,\"requireContractPolicy\":true,\"requireFrameworkCheck\":true,\"requireEvalPass\":true,\"requireOptimizationEvidence\":true,\"requireManualApproval\":false,\"allowWarnings\":false}",
+                "--framework-check-result",
+                ".omega/framework/nightops-framework.framework-check.json",
+                "--eval-result",
+                ".omega/framework/nightops-framework-perf-planner-agent-eval.eval.json",
+                "--optimization-result",
+                ".omega/framework/nightops-framework-perf-planner-agent-optimization.optimization.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/nightops/agents/perf-planner.json",
+                ".omega/framework/nightops-framework.framework-check.json",
+                ".omega/framework/nightops-framework-perf-planner-agent-eval.eval.json",
+                ".omega/framework/nightops-framework-perf-planner-agent-optimization.optimization.json"
+              ],
+              "id": "nightops-framework-perf-planner-agent-optimization-release",
+              "label": "Create governed agent release perf-planner",
+              "metadata": {
+                "agentId": "perf-planner",
+                "bundleId": "nightops-framework",
+                "kind": "agent_release",
+                "optimizationPlanId": "nightops-framework-perf-planner-agent-optimization"
+              },
+              "produces": [
+                ".omega/framework/nightops-framework-perf-planner-agent-optimization.release.json"
+              ],
+              "stdoutPath": ".omega/framework/nightops-framework-perf-planner-agent-optimization.release.json"
+            },
+            {
+              "args": [
+                "omega",
+                "release",
+                "create",
+                "--spec",
+                ".omega/framework/nightops/agents/repo-scout.json",
+                "--store",
+                ".omega/releases.json",
+                "--policy",
+                "{\"id\":\"framework-workflow-release\",\"requireContract\":true,\"requireContractPolicy\":true,\"requireFrameworkCheck\":true,\"requireWorkflowEvalPass\":true,\"requireWorkflowOptimizationEvidence\":true,\"requireWorkflowCommunicationProfileEvidence\":false,\"requireWorkflowCommunicationPolicyEvidence\":false,\"requireManualApproval\":false,\"allowWarnings\":false}",
+                "--framework-check-result",
+                ".omega/framework/nightops-framework.framework-check.json",
+                "--workflow-eval-result",
+                ".omega/framework/nightops-framework-nightops-perf-discovery-workflow-eval.workflow-eval.json",
+                "--workflow-optimization-result",
+                ".omega/framework/nightops-framework-nightops-perf-discovery-workflow-optimization.workflow-optimization.json",
+                "--json"
+              ],
+              "consumes": [
+                ".omega/framework/nightops/agents/repo-scout.json",
+                ".omega/framework/nightops-framework.framework-check.json",
+                ".omega/framework/nightops-framework-nightops-perf-discovery-workflow-eval.workflow-eval.json",
+                ".omega/framework/nightops-framework-nightops-perf-discovery-workflow-optimization.workflow-optimization.json"
+              ],
+              "id": "nightops-framework-nightops-perf-discovery-workflow-optimization-release",
+              "label": "Create governed workflow release nightops-perf-discovery",
+              "metadata": {
+                "agentId": "repo-scout",
+                "autoWorkflowCommunicationPolicy": false,
+                "bundleId": "nightops-framework",
+                "kind": "workflow_release",
+                "optimizationPlanId": "nightops-framework-nightops-perf-discovery-workflow-optimization",
+                "protocolEvolutionRequired": false,
+                "workflowId": "nightops-perf-discovery"
+              },
+              "produces": [
+                ".omega/framework/nightops-framework-nightops-perf-discovery-workflow-optimization.release.json"
+              ],
+              "stdoutPath": ".omega/framework/nightops-framework-nightops-perf-discovery-workflow-optimization.release.json"
+            }
+          ],
+          "id": "nightops-framework-release-command-plan",
+          "stores": {
+            "releaseStore": ".omega/releases.json",
+            "workflowCommunicationPolicyStore": ".omega/workflow-communication-policies.json"
+          }
+        },
+        "source": "@omega/core/framework",
+        "workflowEvalSuites": 1,
+        "workflows": 1
+      }
+    },
+    "source": "omega.framework.bundle",
+    "specPaths": [
+      "omega.agent.json"
+    ],
+    "workflowPaths": [
+      "omega.workflow.json"
+    ]
+  },
+  "name": "Nightops",
+  "releaseArtifacts": [
+    {
+      "fingerprint": "fnv1a64:3fd3c4c90e983d7d",
+      "id": "agent_spec_nightops-json",
+      "kind": "agent_spec",
+      "metadata": {
+        "agentId": "nightops",
+        "omega": {
+          "framework": {
+            "bundleId": "nightops-framework",
+            "contentType": "application/json"
+          }
+        }
+      },
+      "uri": "omega://framework/nightops-framework/agents/nightops.json"
+    },
+    {
+      "fingerprint": "fnv1a64:fe92bdbc38f87dd5",
+      "id": "agent_spec_repo-scout-json",
+      "kind": "agent_spec",
+      "metadata": {
+        "agentId": "repo-scout",
+        "omega": {
+          "framework": {
+            "bundleId": "nightops-framework",
+            "contentType": "application/json"
+          }
+        }
+      },
+      "uri": "omega://framework/nightops-framework/agents/repo-scout.json"
+    },
+    {
+      "fingerprint": "fnv1a64:37dd24022f444968",
+      "id": "agent_spec_perf-planner-json",
+      "kind": "agent_spec",
+      "metadata": {
+        "agentId": "perf-planner",
+        "omega": {
+          "framework": {
+            "bundleId": "nightops-framework",
+            "contentType": "application/json"
+          }
+        }
+      },
+      "uri": "omega://framework/nightops-framework/agents/perf-planner.json"
+    },
+    {
+      "fingerprint": "fnv1a64:8f3ea1a42a40cdc2",
+      "id": "workflow_nightops-perf-discovery-json",
+      "kind": "workflow",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "nightops-framework",
+            "contentType": "application/json"
+          }
+        },
+        "workflowId": "nightops-perf-discovery"
+      },
+      "uri": "omega://framework/nightops-framework/workflows/nightops-perf-discovery.json"
+    },
+    {
+      "fingerprint": "fnv1a64:c3b07751667a74b4",
+      "id": "eval_nightops-framework-nightops-agent-eval-json",
+      "kind": "eval",
+      "metadata": {
+        "evalSuiteId": "nightops-framework-nightops-agent-eval",
+        "evaluator": "agent",
+        "omega": {
+          "framework": {
+            "bundleId": "nightops-framework",
+            "contentType": "application/json"
+          }
+        }
+      },
+      "uri": "omega://framework/nightops-framework/evals/nightops-framework-nightops-agent-eval.json"
+    },
+    {
+      "fingerprint": "fnv1a64:b7ab0e8621ed8f66",
+      "id": "eval_nightops-framework-repo-scout-agent-eval-json",
+      "kind": "eval",
+      "metadata": {
+        "evalSuiteId": "nightops-framework-repo-scout-agent-eval",
+        "evaluator": "agent",
+        "omega": {
+          "framework": {
+            "bundleId": "nightops-framework",
+            "contentType": "application/json"
+          }
+        }
+      },
+      "uri": "omega://framework/nightops-framework/evals/nightops-framework-repo-scout-agent-eval.json"
+    },
+    {
+      "fingerprint": "fnv1a64:43cfdb4db6fe98be",
+      "id": "eval_nightops-framework-perf-planner-agent-eval-json",
+      "kind": "eval",
+      "metadata": {
+        "evalSuiteId": "nightops-framework-perf-planner-agent-eval",
+        "evaluator": "agent",
+        "omega": {
+          "framework": {
+            "bundleId": "nightops-framework",
+            "contentType": "application/json"
+          }
+        }
+      },
+      "uri": "omega://framework/nightops-framework/evals/nightops-framework-perf-planner-agent-eval.json"
+    },
+    {
+      "fingerprint": "fnv1a64:1b2c631024c42b91",
+      "id": "eval_nightops-framework-nightops-perf-discovery-workflow-eval-json",
+      "kind": "eval",
+      "metadata": {
+        "evalSuiteId": "nightops-framework-nightops-perf-discovery-workflow-eval",
+        "evaluator": "workflow",
+        "omega": {
+          "framework": {
+            "bundleId": "nightops-framework",
+            "contentType": "application/json"
+          }
+        }
+      },
+      "uri": "omega://framework/nightops-framework/workflow-evals/nightops-framework-nightops-perf-discovery-workflow-eval.json"
+    },
+    {
+      "fingerprint": "fnv1a64:4dff96bf6578aafb",
+      "id": "custom_nightops-framework-nightops-agent-optimization-json",
+      "kind": "custom",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "nightops-framework",
+            "contentType": "application/json"
+          }
+        },
+        "optimizationPlanId": "nightops-framework-nightops-agent-optimization",
+        "optimizer": "agent"
+      },
+      "uri": "omega://framework/nightops-framework/optimizations/nightops-framework-nightops-agent-optimization.json"
+    },
+    {
+      "fingerprint": "fnv1a64:a5aa7ccb4d0339dd",
+      "id": "custom_nightops-framework-repo-scout-agent-optimization-json",
+      "kind": "custom",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "nightops-framework",
+            "contentType": "application/json"
+          }
+        },
+        "optimizationPlanId": "nightops-framework-repo-scout-agent-optimization",
+        "optimizer": "agent"
+      },
+      "uri": "omega://framework/nightops-framework/optimizations/nightops-framework-repo-scout-agent-optimization.json"
+    },
+    {
+      "fingerprint": "fnv1a64:db06844f4ed02858",
+      "id": "custom_nightops-framework-perf-planner-agent-optimization-json",
+      "kind": "custom",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "nightops-framework",
+            "contentType": "application/json"
+          }
+        },
+        "optimizationPlanId": "nightops-framework-perf-planner-agent-optimization",
+        "optimizer": "agent"
+      },
+      "uri": "omega://framework/nightops-framework/optimizations/nightops-framework-perf-planner-agent-optimization.json"
+    },
+    {
+      "fingerprint": "fnv1a64:2096c2c483e999d8",
+      "id": "custom_nightops-framework-nightops-perf-discovery-workflow-optimization-json",
+      "kind": "custom",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "nightops-framework",
+            "contentType": "application/json"
+          }
+        },
+        "optimizationPlanId": "nightops-framework-nightops-perf-discovery-workflow-optimization",
+        "optimizer": "workflow"
+      },
+      "uri": "omega://framework/nightops-framework/optimizations/nightops-framework-nightops-perf-discovery-workflow-optimization.json"
+    }
+  ]
+}

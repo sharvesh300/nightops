@@ -1,0 +1,45 @@
+{
+  "agents": [
+    "../agents/repo-scout.json",
+    "../agents/perf-planner.json"
+  ],
+  "candidates": [
+    {
+      "agents": [
+        "../agents/repo-scout.json",
+        "../agents/perf-planner.json"
+      ],
+      "description": "Baseline candidate generated from a code-first Omega workflow.",
+      "id": "nightops-perf-discovery-baseline",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "nightops-framework",
+            "role": "baseline",
+            "workflowId": "nightops-perf-discovery"
+          }
+        }
+      },
+      "workflow": "../workflows/nightops-perf-discovery.json"
+    }
+  ],
+  "constraints": {
+    "maxFailedSuites": 0,
+    "minImprovement": 0,
+    "minScore": 1,
+    "requireAllPassed": true
+  },
+  "id": "nightops-framework-nightops-perf-discovery-workflow-optimization",
+  "metadata": {
+    "omega": {
+      "framework": {
+        "bundleId": "nightops-framework",
+        "optimizer": "workflow",
+        "workflowId": "nightops-perf-discovery"
+      }
+    }
+  },
+  "workflowEvalSuites": [
+    "../workflow-evals/nightops-framework-nightops-perf-discovery-workflow-eval.json"
+  ]
+}
